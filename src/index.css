@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --ak-teal: #4d7a82;
+  --ak-teal-mid: #3d676f;
+  --ak-teal-dark: #2c4c52;
+  --ak-cream: #f7f0e1;
+  --ak-cream-deep: #ede1c7;
+  --ak-border: #d7c6a3;
+  --ak-ink: #22252a;
+  --ak-muted: #5f5b52;
+  --ak-red: #dc382a;
+  --ak-red-dark: #b7281c;
+  --ak-green: #467855;
+  --ak-green-dark: #31563c;
+  --ak-gold: #dca032;
+  --ak-gold-light: #f0d07b;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    color: var(--ak-ink);
+    background-color: var(--ak-teal-dark);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form focus */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+.ak-tabletop {
+  min-height: 100dvh;
+  background-color: #3d676f;
+  background-image:
+    radial-gradient(ellipse at 50% 10%, rgba(120, 174, 182, 0.35) 0%, rgba(44, 76, 82, 0.85) 80%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23f7f0e1' stroke-opacity='0.06' stroke-width='1.5'%3E%3Crect x='14' y='10' width='18' height='26' rx='3' transform='rotate(-14 23 23)'/%3E%3Crect x='62' y='18' width='16' height='24' rx='3' transform='rotate(18 70 30)'/%3E%3Crect x='34' y='58' width='18' height='26' rx='3' transform='rotate(8 43 71)'/%3E%3Crect x='74' y='64' width='14' height='20' rx='2.5' transform='rotate(-22 81 74)'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+.ak-paper {
+  background: var(--ak-cream);
+  border: 2px solid var(--ak-border);
+  box-shadow: 0 8px 24px -8px rgba(17, 35, 39, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.ak-paper-soft {
+  background: rgba(247, 240, 225, 0.94);
+  border: 1.5px solid var(--ak-border);
+  box-shadow: 0 4px 14px -6px rgba(17, 35, 39, 0.35);
+}
+
+.ak-btn-primary {
+  background: linear-gradient(180deg, #e54738 0%, #c62c20 100%);
+  color: #fffaf0;
+  border: 1.5px solid #961e15;
+  box-shadow: 0 3px 0 #8a1b12, 0 8px 18px -6px rgba(140, 27, 18, 0.55);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.ak-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.ak-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8a1b12, 0 3px 10px -4px rgba(140, 27, 18, 0.55);
+}
+
+.ak-btn-green {
+  background: linear-gradient(180deg, #528c64 0%, #3d6d4c 100%);
+  color: #fffaf0;
+  border: 1.5px solid #2b4f36;
+  box-shadow: 0 3px 0 #264630, 0 8px 18px -6px rgba(32, 62, 42, 0.45);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.ak-btn-green:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.ak-btn-green:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #264630;
+}
+
+.ak-btn-gold {
+  background: linear-gradient(180deg, #e6b146 0%, #c98d22 100%);
+  color: #261b08;
+  border: 1.5px solid #9e6c13;
+  box-shadow: 0 3px 0 #8e6110, 0 8px 18px -6px rgba(120, 82, 12, 0.45);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.ak-btn-gold:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8e6110;
+}
+
+.ak-display-font {
+  font-family: "Trebuchet MS", "Avenir Next", "Gill Sans", "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.ak-safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.ak-safe-bottom {
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+}
+
+@keyframes ak-card-deal {
+  0% {
+    transform: translateY(-28px) rotate(-18deg) scale(1.22);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(2px) rotate(11deg) scale(0.96);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(8deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ak-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-deal {
+  animation: ak-card-deal 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: ak-fade-up 0.22s ease-out forwards;
+}
